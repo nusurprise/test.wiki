@@ -145,16 +145,71 @@ yarn.scheduler.capacity(공통 접미사)
 
 애플리케이션 마스터에 할당되는 용량 비율(yarn.scheduler.capacity.maximum-am-resource-percent)을 잘 조절해야 합니다. 제출된 작업이 많아지면서 애플리케이션 마스터가 많은 자원을 가져가면, 컨테이너를 생성할 자원이 부족해지기 때문입니다. 작업의 종류에 따라 적절한 비율을 찾는 것이 중요합니다.
 
+## 페어 스케쥴러 설정
+
+페어 스케줄러는 yarn-site.xml에 스케줄러 관련 설정을 하고, fair-scheduler.xml에 큐 관련 설정을 저장합니다. 10초 마다 설정파일을 읽어서 큐 설정을 갱신합니다. 
+
+yarn-site.xml
+```xml
+<property>  
+ <name>yarn.resourcemanager.scheduler.class</name>  
+ <value>org.apache.hadoop.yarn.server.resourcemanager.scheduler.fair.FairScheduler</value>  
+</property>
+```
+fair-scheduler.xml
+```xml
+<?xml version="1.0"?>
+<allocations>
+    <queue name="dev">
+        <minResources>10000 mb,10vcores</minResources>
+        <maxResources>60000 mb,30vcores</maxResources>
+        <maxRunningApps>50</maxRunningApps>
+        <maxAMShare>1.0</maxAMShare>
+        <weight>2.0</weight>
+        <schedulingPolicy>fair</schedulingPolicy>
+    </queue>
+
+    <queue name="prd">
+        <minResources>10000 mb,10vcores</minResources>
+        <maxResources>60000 mb,30vcores</maxResources>
+        <maxRunningApps>100</maxRunningApps>
+        <maxAMShare>0.1</maxAMShare>
+        <weight>2.0</weight>
+        <schedulingPolicy>fair</schedulingPolicy>
+        <queue name="sub_prd">
+            <aclSubmitApps>charlie</aclSubmitApps>
+            <minResources>5000 mb,0vcores</minResources>
+        </queue>
+    </queue>
+
+
+  <user name="sample_user">
+    <maxRunningApps>30</maxRunningApps>
+  </user>
+  <userMaxAppsDefault>5</userMaxAppsDefault>
+
+    <queueMaxAMShareDefault>0.2</queueMaxAMShareDefault>
+
+    <queuePlacementPolicy>
+        <rule name="specified"/>
+        <rule name="primaryGroup" create="false"/>
+        <rule name="default" queue="dev"/>
+    </queuePlacementPolicy>
+</allocations>
+```
+
 ## YARN 메모리 설정
 YARN의 메모리 설정은 yarn-site.xml 파일을 수정하여 변경할 수 있습니다.  
 노드매니저의 메모리, CPU 개수와 컨테이너에 할당 할 수 있는 최대, 최소 메모리등을 설정할 수 있습니다.  
-기본값은 yarn-default.xml 을 참고(yarn-default.xml)하면 됩니다.
+기본값은 yarn-default.xml 을 참고하면 됩니다.
 
 ```xml
   <property>
-   <!-- 클러스터의 각 노드에서 컨테이너 운영에 설정할 수 있는 메모리의 총량 -->
-   <!-- 노드의 OS를 운영할 메모리를 제외하고 설정 -->
-   <!-- 노드의 메모리가 32G인경우 운영체제를 위한 4G를 제외하고 28G를 설정 -->
+   <!-- 
+      1. 클러스터의 각 노드에서 컨테이너 운영에 설정할 수 있는 메모리의 총량
+      2. 노드의 OS를 운영할 메모리를 제외하고 설정
+      3. 노드의 메모리가 32G인경우 운영체제를 위한 4G를 제외하고 28G를 설정 
+    -->
     <name>yarn.nodemanager.resource.memory-mb</name>
     <value>28672</value>
   </property>
@@ -164,32 +219,32 @@ YARN의 메모리 설정은 yarn-site.xml 파일을 수정하여 변경할 수 �
     <value>8</value>
   </property>
   <property>
-    <!-- -->
-<!-- -->
+<!-- 하나의 컨테이너에 할당할 수 있는 메모리의 최대값, 8G가 기본값 -->
     <name>yarn.scheduler.maximum-allocation-mb</name>
     <value>8192</value>
   </property>
   <property>
-<!-- -->
-<!-- -->
+<!-- 하나의 컨테이너에 할당할 수 있는 메모리의 최소값, 1G가 기본값 -->
     <name>yarn.scheduler.minimum-allocation-mb</name>
     <value>1024</value>
   </property>
   <property>
-<!-- -->
-<!-- -->
-<!-- -->
+<!-- 
+   1. 실제 메모리 대비 가상 메모리 사용 비율
+   2. mapreduce.map.memory.mb * 설정값의 비율로 사용 가능
+   3. 메모리를 1G로 설정하고, 이 값을 10으로 설정하면 가상메모리를 10G 사용 
+-->
     <name>yarn.nodemanager.vmem-pmem-ratio</name>
     <value>2.1</value>
   </property>
   <property>
-<!-- -->
-<!-- -->
+<!--가상 메모리에 대한 제한이 있는지 확인하여, 
+    true 일 경우 메모리 사용량을 넘어서면 컨테이너를 종료 -->
     <name>yarn.nodemanager.pmem-check-enabled</name>
     <value>true</value>
   </property>
   <property>
-<!-- -->
+<!-- 물리 메모리에 대한 제한이 있는지 확인하여, true 일 경우 메모리 사용량을 넘어서면 컨테이너를 종료 -->
     <name>yarn.nodemanager.vmem-check-enabled</name>
     <value>false</value>
   </property>
