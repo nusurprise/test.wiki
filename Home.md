@@ -149,6 +149,13 @@ yarn.scheduler.capacity(공통 접미사)
 
 페어 스케줄러는 yarn-site.xml에 스케줄러 관련 설정을 하고, fair-scheduler.xml에 큐 관련 설정을 저장합니다. 10초 마다 설정파일을 읽어서 큐 설정을 갱신합니다. 
 
+`yarn.scheduler.fair`(접미사 공통)
+|설정값|기본값|비고|
+|---|---|---|
+|allocation.file|fair-scheduler.xml|설정파일의 이름|
+|user-as-default-queue|true|큐이름을 지정하지 않았을 때 기본 큐의 사용 여부|
+|preemption|false|우선순위 선점의 사용 여부|
+
 yarn-site.xml
 ```xml
 <property>  
@@ -156,6 +163,7 @@ yarn-site.xml
  <value>org.apache.hadoop.yarn.server.resourcemanager.scheduler.fair.FairScheduler</value>  
 </property>
 ```
+
 fair-scheduler.xml
 ```xml
 <?xml version="1.0"?>
