@@ -3,9 +3,9 @@ YARN(Yet Another Resource Negotiator)은 하둡2에서 도입한 클러스터 �
 ## YARN 구성 
 YARN은 잡트래커의 기능을 분리하여 
 
-**자원 관리**는 `리소스 매니저`와 `노드매니저`, 
+**자원 관리**는 `리소스 매니저`와 `노드매니저`가 담당 
 
-**애플리케이션 라이프 사이클 관리** 기능은 `애플리케이션 마스터`와 `컨테이너`가 담당하도록 하였습니다.
+**애플리케이션 라이프 사이클 관리** 기능은 `애플리케이션 마스터`와 `컨테이너`가 담당
 
 ## 등장배경(단점)
 1. **병목현상**  
@@ -74,8 +74,9 @@ YARN에서는 맵리듀스 API로 구현된 프로그램외에도 다양한 애�
 ![image](https://user-images.githubusercontent.com/45343691/76809762-3dee4b00-682f-11ea-96c1-50c95d55ec57.png)
 
 ### Fair Scheduler
-Fair 스케줄러는 제출 된 작업이` 동등하게 리소스를 점유`합니다.
-작업 큐에 작업이 제출되면 클러스터는 자원을 조절하여 **작업에 균등하게 자원을 할당** 하여 줍니다.  
+* Fair 스케줄러는 제출 된 작업이` 동등하게 리소스를 점유`합니다.
+작업 큐에 작업이 제출되면 클러스터는 자원을 조절하여 **작업에 균등하게 자원을 할당** 하여 줍니다. 
+*  큐별로 사용가능한 용량을 할당하여 자원을 관리합니다. 예를 들어 100G의 메모리 용량을 가지는 클러스터에서 A, B 두개의 큐에 각각 최저 자원(minResource) <10000 mb, 10vcores> 최대 자원(maxResource) <60000 mb, 30vcores>을 설정하고, 각 큐가 `상황에 맞게` 최대 60G까지의 메모리를 사용하게 설정할 수 있습니다.  
 ![image](https://user-images.githubusercontent.com/45343691/76809783-447cc280-682f-11ea-8d3d-dc29d892b05d.png)
 
 ## Capacity Scheduler 설정
@@ -143,3 +144,42 @@ yarn.scheduler.capacity(공통 접미사)
 `큐의 용량 = min(capacity * user-limit-factor, maximum-capacity)`
 
 애플리케이션 마스터에 할당되는 용량 비율(yarn.scheduler.capacity.maximum-am-resource-percent)을 잘 조절해야 합니다. 제출된 작업이 많아지면서 애플리케이션 마스터가 많은 자원을 가져가면, 컨테이너를 생성할 자원이 부족해지기 때문입니다. 작업의 종류에 따라 적절한 비율을 찾는 것이 중요합니다.
+
+## YARN 메모리 설정
+YARN의 메모리 설정은 yarn-site.xml 파일을 수정하여 변경할 수 있습니다.  
+노드매니저의 메모리, CPU 개수와 컨테이너에 할당 할 수 있는 최대, 최소 메모리등을 설정할 수 있습니다.  
+기본값은 yarn-default.xml 을 참고(yarn-default.xml)하면 됩니다.
+
+```xml
+  <property>
+   # 클러스터의 각 노드에서 컨테이너 운영에 설정할 수 있는 메모리의 총량
+   # 노드의 OS를 운영할 메모리를 제외하고 설정
+   # 노드의 메모리가 32G인경우 운영체제를 위한 4G를 제외하고 28G를 설정
+    <name>yarn.nodemanager.resource.memory-mb</name>
+    <value>28672</value>
+  </property>
+  <property>
+    <name>yarn.nodemanager.resource.cpu-vcores</name>
+    <value>8</value>
+  </property>
+  <property>
+    <name>yarn.scheduler.maximum-allocation-mb</name>
+    <value>8192</value>
+  </property>
+  <property>
+    <name>yarn.scheduler.minimum-allocation-mb</name>
+    <value>1024</value>
+  </property>
+  <property>
+    <name>yarn.nodemanager.vmem-pmem-ratio</name>
+    <value>2.1</value>
+  </property>
+  <property>
+    <name>yarn.nodemanager.pmem-check-enabled</name>
+    <value>true</value>
+  </property>
+  <property>
+    <name>yarn.nodemanager.vmem-check-enabled</name>
+    <value>false</value>
+  </property>
+```
