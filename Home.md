@@ -68,7 +68,9 @@ YARN에서는 맵리듀스 API로 구현된 프로그램외에도 다양한 애�
 ![image](https://user-images.githubusercontent.com/45343691/76809753-375fd380-682f-11ea-9c5c-8c10bb8a5c25.png)
 
 ### Capacity Scheduler
-하둡2의 기본 스케줄러 입니다. 트리 형태로 큐를 선언하고 `각 큐 별로 이용할 수 있는 자원의 용량`을 정하여 주면 그 용량에 맞게 자원을 할당 하여 줍니다.  
+* 하둡2의 **기본 스케줄러** 입니다. 트리 형태로 계층화된 큐를 선언하고 `각 큐 별로 사용가능한 자원의 용량을 할당'하여 자원을 관리합니다.  
+* 예를 들어 100G의 메모리 용량을 가지는 클러스터에서 A, B 두개의 큐에 각각 40%, 60%의 용량(capacity)를 설정하면 A큐는 40G, B큐는 60G의 메모리를 사용할 수 있습니다.  
+* 만약 클러스터의 자원에 여유가 있다면 설정을 이용하여 각 큐에 설정된 용량 이상의 자원을 이용하게 할 수도 있고, 운영 중에도 큐를 추가할 수 있는 유연성도 가지고 있습니다.  
 ![image](https://user-images.githubusercontent.com/45343691/76809762-3dee4b00-682f-11ea-96c1-50c95d55ec57.png)
 
 ### Fair Scheduler
@@ -76,5 +78,23 @@ Fair 스케줄러는 제출 된 작업이` 동등하게 리소스를 점유`합�
 작업 큐에 작업이 제출되면 클러스터는 자원을 조절하여 **작업에 균등하게 자원을 할당** 하여 줍니다.  
 ![image](https://user-images.githubusercontent.com/45343691/76809783-447cc280-682f-11ea-8d3d-dc29d892b05d.png)
 
+## Capacity Scheduler 설정
 
+yarn.scheduler.capacity(공통 접미사)
 
+|설정값 | |
+|---|---|
+|maximum-applications|PRE, RUNNIG 상태로 설정 될 수 있는 최대 애플리케이션의 개수|
+|maximum-am-resource-percent|애플리케이션 마스터(AM)에 할당 가능한 최대 비율. AM은 실제 작업이 돌지 않고 작업을 관리하는 역활을 하기 때문에 작업에 많은 컨테이너를 할당하기 위해 이 값을 적당히 조절해야 함|
+|root.queues|root 큐에 등록하는 큐의 이름. root큐는 하위에 동록할 큐를 위해 논리적으로만 존재|
+|root.[큐이름].maximum-am-resource-percent|큐에서 AM이 사용할 수 있는 자원의 비율|
+|root.[큐이름].capacity|큐의 용량 비율|
+|root.[큐이름].user-limit-factor|큐에 설정된 용량 * limit-factor 만큼 다른 큐의 용량을 사용할 수 있음. 클러스터의 자원을 효율적으로 사용할 수 있음. maxmimum-capacity 이상으로는 이용할 수 없음.|
+|root.[큐이름].maximum-capacity|큐가 최대로 사용할 수 있는 용량|
+
+## 큐의 계층 구조
+* root
+   * prod[capacity:40%, max:100%]
+   * dev[capacity:60%, max:75%]
+        * eng[capacity:50%]
+        * science[capacity:50%]
