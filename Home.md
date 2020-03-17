@@ -26,7 +26,6 @@ YARN은 잡트래커의 기능을 분리하여
 
 * 리소스 매니저
   * 노드매니저로부터 전달받은 정보를 이용하여 클러스터 `전체`의 자원을 관리합니다. 
-  
   * 자원 사용 상태를 모니터링하고, `애플리케이션 마스터`에서 자원을 요청하면 비어 있는 자원을 사용할 수 있도록 처리합니다.
 
 자원을 분배하는 규칙을 설정하는 것이 스케줄러(Scheduler)입니다. 스케줄러에 설정된 규칙에 따라 자원을 효율적으로 분배합니다.
@@ -45,6 +44,7 @@ YARN은 잡트래커의 기능을 분리하여
 5. 컨테이너에서 작업이 종료되면 결과를 애플리케이션 마스터에게 알림
 6. 애플리케이션 마스터는 모든 작업이 종료되면 리소스매니저에 알리고 자원을 해제
 
+The application master and the MapReduce tasks run in containers that are scheduled by the resource manager, and managed by the node managers.  
 ![image](https://user-images.githubusercontent.com/45343691/76808972-a25bdb00-682c-11ea-81e2-74d2010559f3.png)
 
 ### 다양한 애플리케이션
@@ -59,8 +59,8 @@ YARN에서는 맵리듀스 API로 구현된 프로그램외에도 다양한 애�
 자원 할당을 위한 정책을 스케줄러라고 합니다. 하둡에서 제공하는 기본 스케줄러는 다음과 같습니다.
 
 * 피포(FIFO) 스케줄러
-* 페어(Fair) 스케줄러
 * 커패시티(Capacity) 스케줄러
+* 페어(Fair) 스케줄러
 
 ### FIFO Scheduler
  작업의 제출 순서대로 처리되고, 먼저 들어온 작업이 종료될 때까지 다음작업은 **대기**합니다.
@@ -73,6 +73,7 @@ YARN에서는 맵리듀스 API로 구현된 프로그램외에도 다양한 애�
 Fair 스케줄러는 제출 된 작업이 동등하게 리소스를 점유합니다.
 작업 큐에 작업이 제출되면 클러스터는 자원을 조절하여 **작업에 균등하게 자원을 할당** 하여 줍니다.
 
+![image](https://user-images.githubusercontent.com/45343691/76809216-7b51d900-682d-11ea-8ccf-9b8b56ba9b66.png)
 
 
 
