@@ -152,33 +152,44 @@ YARN의 메모리 설정은 yarn-site.xml 파일을 수정하여 변경할 수 �
 
 ```xml
   <property>
-   # 클러스터의 각 노드에서 컨테이너 운영에 설정할 수 있는 메모리의 총량
-   # 노드의 OS를 운영할 메모리를 제외하고 설정
-   # 노드의 메모리가 32G인경우 운영체제를 위한 4G를 제외하고 28G를 설정
+   <!-- 클러스터의 각 노드에서 컨테이너 운영에 설정할 수 있는 메모리의 총량 -->
+   <!-- 노드의 OS를 운영할 메모리를 제외하고 설정 -->
+   <!-- 노드의 메모리가 32G인경우 운영체제를 위한 4G를 제외하고 28G를 설정 -->
     <name>yarn.nodemanager.resource.memory-mb</name>
     <value>28672</value>
   </property>
   <property>
+   <!-- 클러스터의 각 노드에서 컨테이너 운영에 설정할 수 있는 CPU의 개수 -->
     <name>yarn.nodemanager.resource.cpu-vcores</name>
     <value>8</value>
   </property>
   <property>
+    <!-- -->
+<!-- -->
     <name>yarn.scheduler.maximum-allocation-mb</name>
     <value>8192</value>
   </property>
   <property>
+<!-- -->
+<!-- -->
     <name>yarn.scheduler.minimum-allocation-mb</name>
     <value>1024</value>
   </property>
   <property>
+<!-- -->
+<!-- -->
+<!-- -->
     <name>yarn.nodemanager.vmem-pmem-ratio</name>
     <value>2.1</value>
   </property>
   <property>
+<!-- -->
+<!-- -->
     <name>yarn.nodemanager.pmem-check-enabled</name>
     <value>true</value>
   </property>
   <property>
+<!-- -->
     <name>yarn.nodemanager.vmem-check-enabled</name>
     <value>false</value>
   </property>
