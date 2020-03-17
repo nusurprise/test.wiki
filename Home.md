@@ -98,3 +98,48 @@ yarn.scheduler.capacity(공통 접미사)
    * dev[capacity:60%, max:75%]
         * eng[capacity:50%]
         * science[capacity:50%]
+
+## capacity-scheduler.xml 설정
+큐별 설정값을 지정할 때는 xml의 name에 큐의 계층 형태로 설정할 큐 이름을 지정해야 합니다.
+```xml
+<?xml version="1.0"?>
+<configuration>
+  <property>
+    <name>yarn.scheduler.capacity.root.queues</name>
+    <value>prod,dev</value>
+  </property>
+  <property>
+    <name>yarn.scheduler.capacity.root.dev.queues</name>
+    <value>eng,science</value>
+  </property>
+  <property>
+    <name>yarn.scheduler.capacity.root.prod.capacity</name>
+    <value>40</value>
+  </property>
+  <property>
+    <name>yarn.scheduler.capacity.root.dev.capacity</name>
+    <value>60</value>
+  </property>
+  <property>
+    <name>yarn.scheduler.capacity.root.dev.maximum-capacity</name>
+    <value>75</value>
+  </property>
+  <property>
+    <name>yarn.scheduler.capacity.root.dev.eng.capacity</name>
+    <value>50</value>
+  </property>
+  <property>
+    <name>yarn.scheduler.capacity.root.dev.science.capacity</name>
+    <value>50</value>
+  </property>
+</configuration>
+```
+
+### 스케쥴러 설정시 주의 사항
+커패시티 스케줄러를 설정할 때는 큐의 역활에 따라 용량을 잘 배분하고, 최대 사용 가능 용량(maximum-capacity)과 사용자 제한(user-limit-factor)을 이용하여 사용할 수 있는 자원의 용량을 제한해 주는 것이 중요합니다.
+
+큐마다 사용할 수 있는 용량이 있지만 전체 클러스터에 여유가 있는경우 기본 용량에 사용자 제한을 곱한 용량(capacity * user-limit-factor) 또는 이 값이 최대 사용 가능용량을 넘어 서는 경우 최대 사용 가능용량 만큼 할당 됩니다.
+
+`큐의 용량 = min(capacity * user-limit-factor, maximum-capacity)`
+
+애플리케이션 마스터에 할당되는 용량 비율(yarn.scheduler.capacity.maximum-am-resource-percent)을 잘 조절해야 합니다. 제출된 작업이 많아지면서 애플리케이션 마스터가 많은 자원을 가져가면, 컨테이너를 생성할 자원이 부족해지기 때문입니다. 작업의 종류에 따라 적절한 비율을 찾는 것이 중요합니다.
