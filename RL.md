@@ -1,3 +1,12 @@
+![image](https://user-images.githubusercontent.com/45343691/78736271-b6a47b00-7987-11ea-9d1b-785978e85d4d.png)
+
+ Every node has a value calculated by the
+evaluation function. For a given path, the value of the leaf
+nodes passed back to its parent. An example for that the value
+of any O's move will always choose the minimum value for the
+computer, while the value for any X's move will always choose
+the maximum value for the computer.
+
 * evolutionary algorithm 과는 다르다
   * 유전자 알고리즘은 랜덤하게 초기화하고 잘되는 것들끼리 섞어서(교배) 또 다른 
     유전자를 만들어내는 방식이라서 역전파가 필요 없다.
@@ -6,6 +15,13 @@
 https://people.ece.cornell.edu/land/courses/ece5760/FinalProjects/f2009/nic4_sck76/nic4_sck76/index.html
 
 ![image](https://user-images.githubusercontent.com/45343691/78732408-8bb52980-797d-11ea-95a8-9a7f6b4ed2a9.png)
+
+![image](https://user-images.githubusercontent.com/45343691/78734189-8ad2c680-7982-11ea-9bdf-3b6539fb341d.png)
+
+![image](https://user-images.githubusercontent.com/45343691/78734121-58c16480-7982-11ea-96a5-009f2de072d2.png)
+
+보상 Ri에 주어진 가중치 a(1-a)^(n-i)는 이 보상이 관측되고 나서 앞으로 남아 있는 보상의 개수인
+n-i에 따라 결정된다. Ri에 주어진 가중치는 앞으로 등장할 보상의 개수가 증가함에 따라 감소한다.
 
 1. 주변 환경과 상호작용하며 학습하는 것을 강조한다. 
   * 가치함수를 이용하여 개별적인 상태들을 평가한다. 게임 도중에 발생한 정보를 활용할 수 있다.
