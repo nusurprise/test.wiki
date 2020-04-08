@@ -1,12 +1,5 @@
 ![image](https://user-images.githubusercontent.com/45343691/78736271-b6a47b00-7987-11ea-9d1b-785978e85d4d.png)
 
- Every node has a value calculated by the
-evaluation function. For a given path, the value of the leaf
-nodes passed back to its parent. An example for that the value
-of any O's move will always choose the minimum value for the
-computer, while the value for any X's move will always choose
-the maximum value for the computer.
-
 * evolutionary algorithm 과는 다르다
   * 유전자 알고리즘은 랜덤하게 초기화하고 잘되는 것들끼리 섞어서(교배) 또 다른 
     유전자를 만들어내는 방식이라서 역전파가 필요 없다.
