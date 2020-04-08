@@ -16,7 +16,7 @@ https://people.ece.cornell.edu/land/courses/ece5760/FinalProjects/f2009/nic4_sck
 
 ![image](https://user-images.githubusercontent.com/45343691/78732408-8bb52980-797d-11ea-95a8-9a7f6b4ed2a9.png)
 
-탐욕스러운 선택 이전의 상태를 St, 선택 이후의 상태를 St'
+탐욕스러운 선택 이전의 상태를 s, 선택 이후의 상태를 s'
 
 ![image](https://user-images.githubusercontent.com/45343691/78734189-8ad2c680-7982-11ea-9bdf-3b6539fb341d.png)
 
