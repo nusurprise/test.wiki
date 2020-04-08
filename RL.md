@@ -1,3 +1,4 @@
+## 틱택토 접근 방법들
 ![image](https://user-images.githubusercontent.com/45343691/78736271-b6a47b00-7987-11ea-9d1b-785978e85d4d.png)
 
 * minimax
