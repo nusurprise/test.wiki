@@ -16,11 +16,13 @@ https://people.ece.cornell.edu/land/courses/ece5760/FinalProjects/f2009/nic4_sck
 
 ![image](https://user-images.githubusercontent.com/45343691/78732408-8bb52980-797d-11ea-95a8-9a7f6b4ed2a9.png)
 
+탐욕스러운 선택 이전의 상태를 St, 선택 이후의 상태를 St'
+
 ![image](https://user-images.githubusercontent.com/45343691/78734189-8ad2c680-7982-11ea-9bdf-3b6539fb341d.png)
 
 ![image](https://user-images.githubusercontent.com/45343691/78734121-58c16480-7982-11ea-96a5-009f2de072d2.png)
 
-보상 Ri에 주어진 가중치 a(1-a)^(n-i)는 이 보상이 관측되고 나서 앞으로 남아 있는 보상의 개수인
+가중치 a(1-a)^(n-i)는 앞으로 남아 있는 보상의 개수인
 n-i에 따라 결정된다. Ri에 주어진 가중치는 앞으로 등장할 보상의 개수가 증가함에 따라 감소한다.
 
 1. 주변 환경과 상호작용하며 학습하는 것을 강조한다. 
