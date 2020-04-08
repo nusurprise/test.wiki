@@ -20,10 +20,8 @@ https://people.ece.cornell.edu/land/courses/ece5760/FinalProjects/f2009/nic4_sck
 
 ![image](https://user-images.githubusercontent.com/45343691/78734189-8ad2c680-7982-11ea-9bdf-3b6539fb341d.png)
 
-![image](https://user-images.githubusercontent.com/45343691/78734121-58c16480-7982-11ea-96a5-009f2de072d2.png)
-
-가중치 a(1-a)^(k-i)는 앞으로 남아 있는 선택의 개수인
-k-i에 따라 결정된다. Ri(탐욕적 선택 이후의 상태 추정값)에 주어진 가중치는 앞으로 등장할 선택의 개수가 증가함에 따라 감소한다.
+* 시간 간격의 크기를 시간에 따라 변화시키는 방법
+행동 a를 n번째 선택한 이후에 받은 보상을 처리하는 데 이용할 시간 간격의 크기를 1/n 으로 선택하면 표본평균 방법이 된다. 이 방법은 큰 수의 법칙에 따라 행동 가치의 참값으로 수렴함을 보장한다.
 
 1. 주변 환경과 상호작용하며 학습하는 것을 강조한다. 
   * 가치함수를 이용하여 개별적인 상태들을 평가한다. 게임 도중에 발생한 정보를 활용할 수 있다.
